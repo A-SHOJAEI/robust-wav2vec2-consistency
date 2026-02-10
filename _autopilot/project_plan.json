@@ -1,0 +1,72 @@
+{
+  "repo_name": "robust-wav2vec2-consistency",
+  "title": "Consistency-Regularized Self-Supervised Speech Pretraining for Noise-Robust ASR",
+  "one_liner": "Pretrain a Wav2Vec2-style encoder on LibriSpeech with multi-view consistency regularization and quantify robustness gains under real and synthetic corruption.",
+  "research_question": "Does adding multi-view consistency regularization during Wav2Vec2-style self-supervised pretraining improve downstream ASR robustness (WER under noise/reverb and on harder test splits) without degrading clean-speech accuracy?",
+  "dataset": {
+    "name": "LibriSpeech ASR corpus (SLR12): train-clean-100 + dev/test (clean/other)",
+    "urls": [
+      "https://www.openslr.org/resources/12/train-clean-100.tar.gz",
+      "https://www.openslr.org/resources/12/dev-clean.tar.gz",
+      "https://www.openslr.org/resources/12/dev-other.tar.gz",
+      "https://www.openslr.org/resources/12/test-clean.tar.gz",
+      "https://www.openslr.org/resources/12/test-other.tar.gz",
+      "https://www.openslr.org/resources/12/checksum.md5"
+    ],
+    "license": "CC BY 4.0 ([openslr.elda.org](https://openslr.elda.org/12/?utm_source=openai))",
+    "approx_size_gb": 7.3,
+    "ingestion_notes": "Download tarballs from OpenSLR and extract into a single `data/LibriSpeech/` tree; generate JSONL manifests with `{utt_id, path, sr, n_samples, transcript, split}`; cache 16 kHz mono float32 waveforms and optional feature shards (WebDataset tar or LMDB) for high-throughput training. OpenSLR directory listing provides file sizes (e.g., `train-clean-100.tar.gz` ~5.9G; dev/test tarballs ~0.3G each). ([openslr.org](https://www.openslr.org/resources/12/?utm_source=openai))"
+  },
+  "method": {
+    "model": "PyTorch DDP Wav2Vec2-Base-style SSL pretraining (conv feature encoder + Transformer context network + codebook quantization) with an added multi-view consistency loss: for two stochastic views of the same audio chunk (independent masking + lightweight waveform corruption), minimize symmetric KL between the predicted code-distributions for masked timesteps while retaining the standard contrastive + diversity losses. Fine-tune with CTC for ASR.",
+    "baseline": "1) Supervised log-mel Conformer-CTC trained on train-clean-100; 2) Standard Wav2Vec2-style SSL pretraining without consistency loss, then identical CTC fine-tuning (strong baseline).",
+    "ablations": [
+      "Consistency weight sweep: lambda in {0.0 (baseline), 0.25, 0.5, 1.0}",
+      "View construction: (a) masking-only vs (b) masking + waveform corruption (noise/reverb/codec) vs (c) corruption-only",
+      "Mask schedule: fixed mask_prob vs linear warmup schedule (early low masking to stabilize quantizer)"
+    ],
+    "metrics": [
+      "Primary: Word Error Rate (WER) on `test-clean` and `test-other`",
+      "Robustness: WER vs SNR curve on synthetically corrupted `test-clean`/`test-other` (e.g., SNR {20, 10, 0} dB) and area-under-curve",
+      "Efficiency: fine-tuning convergence speed (steps-to-target-WER) and inference latency (RTF) on a held-out subset"
+    ]
+  },
+  "compute": {
+    "gpus": 2,
+    "expected_hours": 18
+  },
+  "risks": [
+    "Self-supervised pretraining can be unstable (quantizer collapse); requires careful LR warmup, EMA/gradient clipping, and monitoring codebook usage.",
+    "OpenSLR servers may throttle aggressive parallel downloads; implement single-stream downloads with resume support.",
+    "Robustness gains may be small and sensitive to decoding choices; keep decoding fixed across runs and report confidence intervals via bootstrap on utterances.",
+    "Full end-to-end is I/O heavy; without sharded caching, dataloading can bottleneck and inflate wall-clock time."
+  ],
+  "execution_steps": [
+    "Create environment: `python -m venv .venv && source .venv/bin/activate && pip install -U pip wheel`",
+    "Install deps: `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121` and `pip install lightning hydra-core jiwer sentencepiece tqdm soundfile websockets webdataset`",
+    "Download data: `python scripts/download_openslr_librispeech.py --root data --splits train-clean-100 dev-clean dev-other test-clean test-other --base-url https://www.openslr.org/resources/12`",
+    "Prepare manifests + shards: `python scripts/prepare_librispeech_manifests.py --root data/LibriSpeech --out data/manifests && python scripts/build_wds_shards.py --manifests data/manifests --out data/wds`",
+    "Train supervised baseline: `python train/asr_conformer_ctc.py data.wds_root=data/wds train.split=train-clean-100 eval.splits='[dev-clean,dev-other]' trainer.devices=2`",
+    "Pretrain SSL baseline (no consistency): `python train/ssl_wav2vec2.py data.wds_root=data/wds train.split=train-clean-100 ssl.consistency_lambda=0.0 trainer.devices=2`",
+    "Pretrain SSL method (with consistency): `python train/ssl_wav2vec2.py data.wds_root=data/wds train.split=train-clean-100 ssl.consistency_lambda=0.5 ssl.view_corruptions=true trainer.devices=2`",
+    "Fine-tune both SSL checkpoints: `python train/asr_wav2vec2_ctc_finetune.py data.wds_root=data/wds train.split=train-clean-100 eval.splits='[dev-clean,dev-other,test-clean,test-other]' trainer.devices=2 ckpt.path=...`",
+    "Robustness eval: `python eval/corrupt_and_score.py --ckpt ... --splits test-clean test-other --snr_levels 20 10 0 --metrics wer --out runs/robustness.json`",
+    "Run ablations (Hydra multirun): `python train/ssl_wav2vec2.py -m ssl.consistency_lambda=0.0,0.25,0.5,1.0 ssl.view_corruptions=true,false`",
+    "Summarize results into a paper-style table: `python tools/make_results_table.py --runs runs/* --out reports/results.md`"
+  ],
+  "generated_at_utc": "2026-02-10 15:25:49 UTC",
+  "hardware": {
+    "cpu_cores": 24,
+    "cpu_threads": 48,
+    "ram_gb": 251.59,
+    "gpu_count": 2,
+    "gpu_names": [
+      "NVIDIA GeForce RTX 3090",
+      "NVIDIA GeForce RTX 3090"
+    ],
+    "gpu_vram_gb": [
+      24.0,
+      24.0
+    ]
+  }
+}

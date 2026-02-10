@@ -1,0 +1,488 @@
+
+[2026-02-10 15:46:48 UTC] autofix: patched Makefile setup for venv bootstrap/PEP668
+
+[2026-02-10 15:46:48 UTC] $ make setup
+Collecting pip
+  Using cached pip-26.0.1-py3-none-any.whl.metadata (4.7 kB)
+Using cached pip-26.0.1-py3-none-any.whl (1.8 MB)
+Installing collected packages: pip
+Successfully installed pip-26.0.1
+bash scripts/bootstrap_venv.sh
+[setup] Using existing venv: .venv
+.venv/bin/pip install --upgrade pip==24.0 wheel==0.43.0 setuptools==69.5.1
+Collecting pip==24.0
+  Using cached pip-24.0-py3-none-any.whl.metadata (3.6 kB)
+Collecting wheel==0.43.0
+  Using cached wheel-0.43.0-py3-none-any.whl.metadata (2.2 kB)
+Collecting setuptools==69.5.1
+  Using cached setuptools-69.5.1-py3-none-any.whl.metadata (6.2 kB)
+Using cached pip-24.0-py3-none-any.whl (2.1 MB)
+Using cached wheel-0.43.0-py3-none-any.whl (65 kB)
+Using cached setuptools-69.5.1-py3-none-any.whl (894 kB)
+Installing collected packages: wheel, setuptools, pip
+  Attempting uninstall: pip
+    Found existing installation: pip 26.0.1
+    Uninstalling pip-26.0.1:
+      Successfully uninstalled pip-26.0.1
+
+Successfully installed pip-24.0 setuptools-69.5.1 wheel-0.43.0
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+Collecting numpy==1.26.4 (from -r requirements.txt (line 2))
+  Using cached numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting scipy==1.11.4 (from -r requirements.txt (line 3))
+  Using cached scipy-1.11.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting PyYAML==6.0.1 (from -r requirements.txt (line 4))
+  Using cached PyYAML-6.0.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+Collecting torch==2.2.2 (from -r requirements.txt (line 7))
+  Using cached torch-2.2.2-cp312-cp312-manylinux1_x86_64.whl.metadata (25 kB)
+Collecting torchaudio==2.2.2 (from -r requirements.txt (line 8))
+  Using cached torchaudio-2.2.2-cp312-cp312-manylinux1_x86_64.whl.metadata (6.4 kB)
+Collecting soundfile==0.12.1 (from -r requirements.txt (line 11))
+  Using cached soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl.metadata (14 kB)
+Collecting tqdm==4.66.4 (from -r requirements.txt (line 12))
+  Using cached tqdm-4.66.4-py3-none-any.whl.metadata (57 kB)
+Collecting jiwer==3.0.4 (from -r requirements.txt (line 13))
+  Using cached jiwer-3.0.4-py3-none-any.whl.metadata (2.6 kB)
+Collecting sentencepiece==0.2.0 (from -r requirements.txt (line 14))
+  Using cached sentencepiece-0.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.7 kB)
+Collecting webdataset==0.2.86 (from -r requirements.txt (line 15))
+  Downloading webdataset-0.2.86-py3-none-any.whl.metadata (29 kB)
+Collecting requests==2.32.3 (from -r requirements.txt (line 16))
+  Using cached requests-2.32.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting tabulate==0.9.0 (from -r requirements.txt (line 19))
+  Downloading tabulate-0.9.0-py3-none-any.whl.metadata (34 kB)
+Collecting filelock (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached filelock-3.20.3-py3-none-any.whl.metadata (2.1 kB)
+Collecting typing-extensions>=4.8.0 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached fsspec-2026.2.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.1.105 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cuda_nvrtc_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.1.105 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cuda_runtime_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.1.105 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cuda_cupti_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==8.9.2.26 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cudnn_cu12-8.9.2.26-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.1.3.1 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cublas_cu12-12.1.3.1-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.0.2.54 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cufft_cu12-11.0.2.54-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.2.106 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_curand_cu12-10.3.2.106-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.4.5.107 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.1.0.106 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_cusparse_cu12-12.1.0.106-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.19.3 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_nccl_cu12-2.19.3-py3-none-manylinux1_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.1.105 (from torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_nvtx_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.7 kB)
+Collecting cffi>=1.0 (from soundfile==0.12.1->-r requirements.txt (line 11))
+  Using cached cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.6 kB)
+Collecting click<9.0.0,>=8.1.3 (from jiwer==3.0.4->-r requirements.txt (line 13))
+  Using cached click-8.3.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting rapidfuzz<4,>=3 (from jiwer==3.0.4->-r requirements.txt (line 13))
+  Using cached rapidfuzz-3.14.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting braceexpand (from webdataset==0.2.86->-r requirements.txt (line 15))
+  Downloading braceexpand-0.1.7-py2.py3-none-any.whl.metadata (3.0 kB)
+Collecting charset-normalizer<4,>=2 (from requests==2.32.3->-r requirements.txt (line 16))
+  Using cached charset_normalizer-3.4.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (37 kB)
+Collecting idna<4,>=2.5 (from requests==2.32.3->-r requirements.txt (line 16))
+  Using cached idna-3.11-py3-none-any.whl.metadata (8.4 kB)
+Collecting urllib3<3,>=1.21.1 (from requests==2.32.3->-r requirements.txt (line 16))
+  Using cached urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2017.4.17 (from requests==2.32.3->-r requirements.txt (line 16))
+  Using cached certifi-2026.1.4-py3-none-any.whl.metadata (2.5 kB)
+Collecting nvidia-nvjitlink-cu12 (from nvidia-cusolver-cu12==11.4.5.107->torch==2.2.2->-r requirements.txt (line 7))
+  Using cached nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting pycparser (from cffi>=1.0->soundfile==0.12.1->-r requirements.txt (line 11))
+  Using cached pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.2.2->-r requirements.txt (line 7))
+  Using cached markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->torch==2.2.2->-r requirements.txt (line 7))
+  Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Using cached numpy-1.26.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.0 MB)
+Using cached scipy-1.11.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (35.8 MB)
+Using cached PyYAML-6.0.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (724 kB)
+Using cached torch-2.2.2-cp312-cp312-manylinux1_x86_64.whl (755.5 MB)
+Using cached torchaudio-2.2.2-cp312-cp312-manylinux1_x86_64.whl (3.3 MB)
+Using cached soundfile-0.12.1-py2.py3-none-manylinux_2_31_x86_64.whl (1.2 MB)
+Using cached tqdm-4.66.4-py3-none-any.whl (78 kB)
+Using cached jiwer-3.0.4-py3-none-any.whl (21 kB)
+Using cached sentencepiece-0.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+Downloading webdataset-0.2.86-py3-none-any.whl (70 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.4/70.4 kB 2.0 MB/s eta 0:00:00
+Using cached requests-2.32.3-py3-none-any.whl (64 kB)
+Downloading tabulate-0.9.0-py3-none-any.whl (35 kB)
+Using cached nvidia_cublas_cu12-12.1.3.1-py3-none-manylinux1_x86_64.whl (410.6 MB)
+Using cached nvidia_cuda_cupti_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (14.1 MB)
+Using cached nvidia_cuda_nvrtc_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (23.7 MB)
+Using cached nvidia_cuda_runtime_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (823 kB)
+Using cached nvidia_cudnn_cu12-8.9.2.26-py3-none-manylinux1_x86_64.whl (731.7 MB)
+Using cached nvidia_cufft_cu12-11.0.2.54-py3-none-manylinux1_x86_64.whl (121.6 MB)
+Using cached nvidia_curand_cu12-10.3.2.106-py3-none-manylinux1_x86_64.whl (56.5 MB)
+Using cached nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl (124.2 MB)
+Using cached nvidia_cusparse_cu12-12.1.0.106-py3-none-manylinux1_x86_64.whl (196.0 MB)
+Using cached nvidia_nccl_cu12-2.19.3-py3-none-manylinux1_x86_64.whl (166.0 MB)
+Using cached nvidia_nvtx_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (99 kB)
+Using cached certifi-2026.1.4-py3-none-any.whl (152 kB)
+Using cached cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (219 kB)
+Using cached charset_normalizer-3.4.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (153 kB)
+Using cached click-8.3.1-py3-none-any.whl (108 kB)
+Using cached idna-3.11-py3-none-any.whl (71 kB)
+Using cached rapidfuzz-3.14.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.2 MB)
+Using cached typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+Using cached urllib3-2.6.3-py3-none-any.whl (131 kB)
+Downloading braceexpand-0.1.7-py2.py3-none-any.whl (5.9 kB)
+Using cached filelock-3.20.3-py3-none-any.whl (16 kB)
+Using cached fsspec-2026.2.0-py3-none-any.whl (202 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached networkx-3.6.1-py3-none-any.whl (2.1 MB)
+Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+Using cached markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+Using cached nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+Using cached pycparser-3.0-py3-none-any.whl (48 kB)
+Installing collected packages: sentencepiece, mpmath, braceexpand, urllib3, typing-extensions, tqdm, tabulate, sympy, rapidfuzz, PyYAML, pycparser, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, idna, fsspec, filelock, click, charset-normalizer, certifi, webdataset, scipy, requests, nvidia-cusparse-cu12, nvidia-cudnn-cu12, jiwer, jinja2, cffi, soundfile, nvidia-cusolver-cu12, torch, torchaudio
+Successfully installed MarkupSafe-3.0.3 PyYAML-6.0.1 braceexpand-0.1.7 certifi-2026.1.4 cffi-2.0.0 charset-normalizer-3.4.4 click-8.3.1 filelock-3.20.3 fsspec-2026.2.0 idna-3.11 jinja2-3.1.6 jiwer-3.0.4 mpmath-1.3.0 networkx-3.6.1 numpy-1.26.4 nvidia-cublas-cu12-12.1.3.1 nvidia-cuda-cupti-cu12-12.1.105 nvidia-cuda-nvrtc-cu12-12.1.105 nvidia-cuda-runtime-cu12-12.1.105 nvidia-cudnn-cu12-8.9.2.26 nvidia-cufft-cu12-11.0.2.54 nvidia-curand-cu12-10.3.2.106 nvidia-cusolver-cu12-11.4.5.107 nvidia-cusparse-cu12-12.1.0.106 nvidia-nccl-cu12-2.19.3 nvidia-nvjitlink-cu12-12.9.86 nvidia-nvtx-cu12-12.1.105 pycparser-3.0 rapidfuzz-3.14.3 requests-2.32.3 scipy-1.11.4 sentencepiece-0.2.0 soundfile-0.12.1 sympy-1.14.0 tabulate-0.9.0 torch-2.2.2 torchaudio-2.2.2 tqdm-4.66.4 typing-extensions-4.15.0 urllib3-2.6.3 webdataset-0.2.86
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -e .
+Obtaining file:///home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: robust-wav2vec2-consistency
+  Building editable for robust-wav2vec2-consistency (pyproject.toml): started
+  Building editable for robust-wav2vec2-consistency (pyproject.toml): finished with status 'done'
+  Created wheel for robust-wav2vec2-consistency: filename=robust_wav2vec2_consistency-0.1.0-0.editable-py3-none-any.whl size=1522 sha256=1dc1f9a06372545ac7fba811170a3026fd4d68293d54901c9c9e9ee4166097cb
+  Stored in directory: /tmp/pip-ephem-wheel-cache-v17bcwx9/wheels/c6/81/ee/4a531887c6dbe49c9152a5f7edc2135951689ce2158abbd55c
+Successfully built robust-wav2vec2-consistency
+Installing collected packages: robust-wav2vec2-consistency
+Successfully installed robust-wav2vec2-consistency-0.1.0
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+
+[2026-02-10 15:47:38 UTC] $ make all
+bash scripts/bootstrap_venv.sh
+[setup] Using existing venv: .venv
+.venv/bin/pip install --upgrade pip==24.0 wheel==0.43.0 setuptools==69.5.1
+Requirement already satisfied: pip==24.0 in ./.venv/lib/python3.12/site-packages (24.0)
+Requirement already satisfied: wheel==0.43.0 in ./.venv/lib/python3.12/site-packages (0.43.0)
+Requirement already satisfied: setuptools==69.5.1 in ./.venv/lib/python3.12/site-packages (69.5.1)
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+Requirement already satisfied: numpy==1.26.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (1.26.4)
+Requirement already satisfied: scipy==1.11.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 3)) (1.11.4)
+Requirement already satisfied: PyYAML==6.0.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 4)) (6.0.1)
+Requirement already satisfied: torch==2.2.2 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 7)) (2.2.2)
+Requirement already satisfied: torchaudio==2.2.2 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 8)) (2.2.2)
+Requirement already satisfied: soundfile==0.12.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 11)) (0.12.1)
+Requirement already satisfied: tqdm==4.66.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 12)) (4.66.4)
+Requirement already satisfied: jiwer==3.0.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 13)) (3.0.4)
+Requirement already satisfied: sentencepiece==0.2.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 14)) (0.2.0)
+Requirement already satisfied: webdataset==0.2.86 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 15)) (0.2.86)
+Requirement already satisfied: requests==2.32.3 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 16)) (2.32.3)
+Requirement already satisfied: tabulate==0.9.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 19)) (0.9.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (3.20.3)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (4.15.0)
+Requirement already satisfied: sympy in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (1.14.0)
+Requirement already satisfied: networkx in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (3.6.1)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (3.1.6)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (2026.2.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: nvidia-cudnn-cu12==8.9.2.26 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (8.9.2.26)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.3.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (11.0.2.54)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (10.3.2.106)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.19.3 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (2.19.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: cffi>=1.0 in ./.venv/lib/python3.12/site-packages (from soundfile==0.12.1->-r requirements.txt (line 11)) (2.0.0)
+Requirement already satisfied: click<9.0.0,>=8.1.3 in ./.venv/lib/python3.12/site-packages (from jiwer==3.0.4->-r requirements.txt (line 13)) (8.3.1)
+Requirement already satisfied: rapidfuzz<4,>=3 in ./.venv/lib/python3.12/site-packages (from jiwer==3.0.4->-r requirements.txt (line 13)) (3.14.3)
+Requirement already satisfied: braceexpand in ./.venv/lib/python3.12/site-packages (from webdataset==0.2.86->-r requirements.txt (line 15)) (0.1.7)
+Requirement already satisfied: charset-normalizer<4,>=2 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (2026.1.4)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in ./.venv/lib/python3.12/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch==2.2.2->-r requirements.txt (line 7)) (12.9.86)
+Requirement already satisfied: pycparser in ./.venv/lib/python3.12/site-packages (from cffi>=1.0->soundfile==0.12.1->-r requirements.txt (line 11)) (3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->torch==2.2.2->-r requirements.txt (line 7)) (3.0.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.12/site-packages (from sympy->torch==2.2.2->-r requirements.txt (line 7)) (1.3.0)
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -e .
+Obtaining file:///home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: robust-wav2vec2-consistency
+  Building editable for robust-wav2vec2-consistency (pyproject.toml): started
+  Building editable for robust-wav2vec2-consistency (pyproject.toml): finished with status 'done'
+  Created wheel for robust-wav2vec2-consistency: filename=robust_wav2vec2_consistency-0.1.0-0.editable-py3-none-any.whl size=1522 sha256=a4560deb90dc142932163bdc91e4df004fd678320912858cba469f1121850233
+  Stored in directory: /tmp/pip-ephem-wheel-cache-cbcxc0fj/wheels/c6/81/ee/4a531887c6dbe49c9152a5f7edc2135951689ce2158abbd55c
+Successfully built robust-wav2vec2-consistency
+Installing collected packages: robust-wav2vec2-consistency
+  Attempting uninstall: robust-wav2vec2-consistency
+    Found existing installation: robust-wav2vec2-consistency 0.1.0
+    Uninstalling robust-wav2vec2-consistency-0.1.0:
+      Successfully uninstalled robust-wav2vec2-consistency-0.1.0
+Successfully installed robust-wav2vec2-consistency-0.1.0
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python scripts/make_data.py --dataset smoke
+.venv/bin/python tools/run_suite.py --config configs/smoke.yaml --stage train --resume
+sentencepiece_trainer.cc(78) LOG(INFO) Starts training with : 
+trainer_spec {
+  input: data/smoke/tokenizer/corpus.txt
+  input_format: 
+  model_prefix: data/smoke/tokenizer/spm
+  model_type: BPE
+  vocab_size: 64
+  self_test_sample_size: 0
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 1
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 4192
+  num_threads: 16
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 1
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 0
+  required_chars: 
+  byte_fallback: 0
+  vocabulary_output_piece_score: 1
+  train_extremely_large_corpus: 0
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 1
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: -1
+  eos_id: -1
+  pad_id: -1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+  enable_differential_privacy: 0
+  differential_privacy_noise_level: 0
+  differential_privacy_clipping_threshold: 0
+}
+normalizer_spec {
+  name: nmt_nfkc
+  add_dummy_prefix: 1
+  remove_extra_whitespaces: 1
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+trainer_interface.cc(353) LOG(INFO) SentenceIterator is not specified. Using MultiFileSentenceIterator.
+trainer_interface.cc(185) LOG(INFO) Loading corpus: data/smoke/tokenizer/corpus.txt
+trainer_interface.cc(409) LOG(INFO) Loaded all 32 sentences
+trainer_interface.cc(425) LOG(INFO) Adding meta_piece: <unk>
+trainer_interface.cc(430) LOG(INFO) Normalizing sentences...
+trainer_interface.cc(539) LOG(INFO) all chars count=316
+trainer_interface.cc(560) LOG(INFO) Alphabet size=17
+trainer_interface.cc(561) LOG(INFO) Final character coverage=1
+trainer_interface.cc(592) LOG(INFO) Done! preprocessed 32 sentences.
+trainer_interface.cc(598) LOG(INFO) Tokenizing input sentences with whitespace: 32
+trainer_interface.cc(609) LOG(INFO) Done! 8
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=12 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=7 size=20 all=40 active=23 piece=up
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=0 size=40 all=27 active=10 piece=dow
+trainer_interface.cc(687) LOG(INFO) Saving model: data/smoke/tokenizer/spm.model
+trainer_interface.cc(699) LOG(INFO) Saving vocabs: data/smoke/tokenizer/spm.vocab
+train:supervised (baseline_supervised_conformer_ctc):   0%|          | 0/10 [00:00<?, ?it/s]Traceback (most recent call last):
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/tools/run_suite.py", line 444, in <module>
+    main()
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/tools/run_suite.py", line 438, in main
+    train_stage(cfg, resume=args.resume)
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/tools/run_suite.py", line 102, in train_stage
+    ckpt_path = train_supervised_conformer(items=train_items, tokenizer=tok, run_dir=sup_dir, cfg=sup_cfg)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/src/robust_wav2vec2_consistency/train/supervised_conformer.py", line 91, in train_supervised_conformer
+    logits, out_lens = model(wav, wav_lens)
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/src/robust_wav2vec2_consistency/models/conformer_ctc.py", line 63, in forward
+    y, y_lens = self.conformer(x, out_lens)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torchaudio/models/conformer.py", line 292, in forward
+    x = layer(x, encoder_padding_mask)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torchaudio/models/conformer.py", line 194, in forward
+    x, _ = self.self_attn(
+           ^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 1241, in forward
+    attn_output, attn_output_weights = F.multi_head_attention_forward(
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/functional.py", line 5415, in multi_head_attention_forward
+    assert key_padding_mask.shape == (bsz, src_len), \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: expecting key_padding_mask shape of (4, 201), but got torch.Size([4, 200])
+train:supervised (baseline_supervised_conformer_ctc):   0%|          | 0/10 [00:00<?, ?it/s]
+make: *** [Makefile:30: train] Error 1
+
+[2026-02-10 15:54:48 UTC] $ make all
+bash scripts/bootstrap_venv.sh
+[setup] Using existing venv: .venv
+.venv/bin/pip install --upgrade pip==24.0 wheel==0.43.0 setuptools==69.5.1
+Requirement already satisfied: pip==24.0 in ./.venv/lib/python3.12/site-packages (24.0)
+Requirement already satisfied: wheel==0.43.0 in ./.venv/lib/python3.12/site-packages (0.43.0)
+Requirement already satisfied: setuptools==69.5.1 in ./.venv/lib/python3.12/site-packages (69.5.1)
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -r requirements.txt
+Requirement already satisfied: numpy==1.26.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 2)) (1.26.4)
+Requirement already satisfied: scipy==1.11.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 3)) (1.11.4)
+Requirement already satisfied: PyYAML==6.0.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 4)) (6.0.1)
+Requirement already satisfied: torch==2.2.2 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 7)) (2.2.2)
+Requirement already satisfied: torchaudio==2.2.2 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 8)) (2.2.2)
+Requirement already satisfied: soundfile==0.12.1 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 11)) (0.12.1)
+Requirement already satisfied: tqdm==4.66.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 12)) (4.66.4)
+Requirement already satisfied: jiwer==3.0.4 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 13)) (3.0.4)
+Requirement already satisfied: sentencepiece==0.2.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 14)) (0.2.0)
+Requirement already satisfied: webdataset==0.2.86 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 15)) (0.2.86)
+Requirement already satisfied: requests==2.32.3 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 16)) (2.32.3)
+Requirement already satisfied: tabulate==0.9.0 in ./.venv/lib/python3.12/site-packages (from -r requirements.txt (line 19)) (0.9.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (3.20.3)
+Requirement already satisfied: typing-extensions>=4.8.0 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (4.15.0)
+Requirement already satisfied: sympy in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (1.14.0)
+Requirement already satisfied: networkx in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (3.6.1)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (3.1.6)
+Requirement already satisfied: fsspec in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (2026.2.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: nvidia-cudnn-cu12==8.9.2.26 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (8.9.2.26)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.3.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (11.0.2.54)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (10.3.2.106)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.19.3 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (2.19.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in ./.venv/lib/python3.12/site-packages (from torch==2.2.2->-r requirements.txt (line 7)) (12.1.105)
+Requirement already satisfied: cffi>=1.0 in ./.venv/lib/python3.12/site-packages (from soundfile==0.12.1->-r requirements.txt (line 11)) (2.0.0)
+Requirement already satisfied: click<9.0.0,>=8.1.3 in ./.venv/lib/python3.12/site-packages (from jiwer==3.0.4->-r requirements.txt (line 13)) (8.3.1)
+Requirement already satisfied: rapidfuzz<4,>=3 in ./.venv/lib/python3.12/site-packages (from jiwer==3.0.4->-r requirements.txt (line 13)) (3.14.3)
+Requirement already satisfied: braceexpand in ./.venv/lib/python3.12/site-packages (from webdataset==0.2.86->-r requirements.txt (line 15)) (0.1.7)
+Requirement already satisfied: charset-normalizer<4,>=2 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in ./.venv/lib/python3.12/site-packages (from requests==2.32.3->-r requirements.txt (line 16)) (2026.1.4)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in ./.venv/lib/python3.12/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch==2.2.2->-r requirements.txt (line 7)) (12.9.86)
+Requirement already satisfied: pycparser in ./.venv/lib/python3.12/site-packages (from cffi>=1.0->soundfile==0.12.1->-r requirements.txt (line 11)) (3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.12/site-packages (from jinja2->torch==2.2.2->-r requirements.txt (line 7)) (3.0.3)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.12/site-packages (from sympy->torch==2.2.2->-r requirements.txt (line 7)) (1.3.0)
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -e .
+Obtaining file:///home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: robust-wav2vec2-consistency
+  Building editable for robust-wav2vec2-consistency (pyproject.toml): started
+  Building editable for robust-wav2vec2-consistency (pyproject.toml): finished with status 'done'
+  Created wheel for robust-wav2vec2-consistency: filename=robust_wav2vec2_consistency-0.1.0-0.editable-py3-none-any.whl size=1522 sha256=90c36dcc388f2e5d3e95a41c7a0de55cacf3347e8069e85e658ab5d5084a7421
+  Stored in directory: /tmp/pip-ephem-wheel-cache-8i301ftj/wheels/c6/81/ee/4a531887c6dbe49c9152a5f7edc2135951689ce2158abbd55c
+Successfully built robust-wav2vec2-consistency
+Installing collected packages: robust-wav2vec2-consistency
+  Attempting uninstall: robust-wav2vec2-consistency
+    Found existing installation: robust-wav2vec2-consistency 0.1.0
+    Uninstalling robust-wav2vec2-consistency-0.1.0:
+      Successfully uninstalled robust-wav2vec2-consistency-0.1.0
+Successfully installed robust-wav2vec2-consistency-0.1.0
+
+[notice] A new release of pip is available: 24.0 -> 26.0.1
+[notice] To update, run: /home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python scripts/make_data.py --dataset smoke
+.venv/bin/python tools/run_suite.py --config configs/smoke.yaml --stage train --resume
+train:supervised (baseline_supervised_conformer_ctc):   0%|          | 0/10 [00:00<?, ?it/s]train:supervised (baseline_supervised_conformer_ctc):   0%|          | 0/10 [00:00<?, ?it/s, loss=596]train:supervised (baseline_supervised_conformer_ctc):  10%|█         | 1/10 [00:00<00:02,  3.12it/s, loss=596]train:supervised (baseline_supervised_conformer_ctc):  10%|█         | 1/10 [00:00<00:02,  3.12it/s, loss=358]train:supervised (baseline_supervised_conformer_ctc):  20%|██        | 2/10 [00:00<00:02,  3.12it/s, loss=240]train:supervised (baseline_supervised_conformer_ctc):  30%|███       | 3/10 [00:00<00:02,  3.12it/s, loss=188]train:supervised (baseline_supervised_conformer_ctc):  40%|████      | 4/10 [00:00<00:01,  3.12it/s, loss=286]train:supervised (baseline_supervised_conformer_ctc):  50%|█████     | 5/10 [00:00<00:00, 13.51it/s, loss=286]train:supervised (baseline_supervised_conformer_ctc):  50%|█████     | 5/10 [00:00<00:00, 13.51it/s, loss=136]train:supervised (baseline_supervised_conformer_ctc):  60%|██████    | 6/10 [00:00<00:00, 13.51it/s, loss=117]train:supervised (baseline_supervised_conformer_ctc):  70%|███████   | 7/10 [00:00<00:00, 13.51it/s, loss=146]train:supervised (baseline_supervised_conformer_ctc):  80%|████████  | 8/10 [00:00<00:00, 13.51it/s, loss=65.4]train:supervised (baseline_supervised_conformer_ctc):  90%|█████████ | 9/10 [00:00<00:00, 20.70it/s, loss=65.4]train:supervised (baseline_supervised_conformer_ctc):  90%|█████████ | 9/10 [00:00<00:00, 20.70it/s, loss=49.9]train:supervised (baseline_supervised_conformer_ctc): 100%|██████████| 10/10 [00:00<00:00, 17.25it/s, loss=49.9]
+/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+train:ssl (baseline_ssl_wav2vec2_pretrain):   0%|          | 0/10 [00:00<?, ?it/s]train:ssl (baseline_ssl_wav2vec2_pretrain):   0%|          | 0/10 [00:01<?, ?it/s, cons=0, loss=4.71]train:ssl (baseline_ssl_wav2vec2_pretrain):  10%|█         | 1/10 [00:01<00:16,  1.82s/it, cons=0, loss=4.71]train:ssl (baseline_ssl_wav2vec2_pretrain):  10%|█         | 1/10 [00:03<00:16,  1.82s/it, cons=0, loss=4.46]train:ssl (baseline_ssl_wav2vec2_pretrain):  20%|██        | 2/10 [00:03<00:14,  1.79s/it, cons=0, loss=4.46]train:ssl (baseline_ssl_wav2vec2_pretrain):  20%|██        | 2/10 [00:05<00:14,  1.79s/it, cons=0, loss=4.36]train:ssl (baseline_ssl_wav2vec2_pretrain):  30%|███       | 3/10 [00:05<00:12,  1.79s/it, cons=0, loss=4.36]train:ssl (baseline_ssl_wav2vec2_pretrain):  30%|███       | 3/10 [00:07<00:12,  1.79s/it, cons=0, loss=4.31]train:ssl (baseline_ssl_wav2vec2_pretrain):  40%|████      | 4/10 [00:07<00:10,  1.79s/it, cons=0, loss=4.31]train:ssl (baseline_ssl_wav2vec2_pretrain):  40%|████      | 4/10 [00:08<00:10,  1.79s/it, cons=0, loss=4.28]train:ssl (baseline_ssl_wav2vec2_pretrain):  50%|█████     | 5/10 [00:08<00:08,  1.78s/it, cons=0, loss=4.28]train:ssl (baseline_ssl_wav2vec2_pretrain):  50%|█████     | 5/10 [00:10<00:08,  1.78s/it, cons=0, loss=4.27]train:ssl (baseline_ssl_wav2vec2_pretrain):  60%|██████    | 6/10 [00:10<00:07,  1.78s/it, cons=0, loss=4.27]train:ssl (baseline_ssl_wav2vec2_pretrain):  60%|██████    | 6/10 [00:12<00:07,  1.78s/it, cons=0, loss=4.26]train:ssl (baseline_ssl_wav2vec2_pretrain):  70%|███████   | 7/10 [00:12<00:05,  1.78s/it, cons=0, loss=4.26]train:ssl (baseline_ssl_wav2vec2_pretrain):  70%|███████   | 7/10 [00:14<00:05,  1.78s/it, cons=0, loss=4.25]train:ssl (baseline_ssl_wav2vec2_pretrain):  80%|████████  | 8/10 [00:14<00:03,  1.78s/it, cons=0, loss=4.25]train:ssl (baseline_ssl_wav2vec2_pretrain):  80%|████████  | 8/10 [00:16<00:03,  1.78s/it, cons=0, loss=4.24]train:ssl (baseline_ssl_wav2vec2_pretrain):  90%|█████████ | 9/10 [00:16<00:01,  1.79s/it, cons=0, loss=4.24]train:ssl (baseline_ssl_wav2vec2_pretrain):  90%|█████████ | 9/10 [00:17<00:01,  1.79s/it, cons=0, loss=4.23]train:ssl (baseline_ssl_wav2vec2_pretrain): 100%|██████████| 10/10 [00:17<00:00,  1.78s/it, cons=0, loss=4.23]train:ssl (baseline_ssl_wav2vec2_pretrain): 100%|██████████| 10/10 [00:17<00:00,  1.79s/it, cons=0, loss=4.23]
+train:finetune (baseline_ssl_wav2vec2_finetune_ctc):   0%|          | 0/10 [00:00<?, ?it/s]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):   0%|          | 0/10 [00:01<?, ?it/s, loss=4.4e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  10%|█         | 1/10 [00:01<00:14,  1.64s/it, loss=4.4e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  10%|█         | 1/10 [00:03<00:14,  1.64s/it, loss=6.59e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  20%|██        | 2/10 [00:03<00:13,  1.64s/it, loss=6.59e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  20%|██        | 2/10 [00:04<00:13,  1.64s/it, loss=3.75e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  30%|███       | 3/10 [00:04<00:11,  1.65s/it, loss=3.75e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  30%|███       | 3/10 [00:06<00:11,  1.65s/it, loss=1.64e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  40%|████      | 4/10 [00:06<00:09,  1.65s/it, loss=1.64e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  40%|████      | 4/10 [00:08<00:09,  1.65s/it, loss=1.81e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  50%|█████     | 5/10 [00:08<00:08,  1.65s/it, loss=1.81e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  50%|█████     | 5/10 [00:09<00:08,  1.65s/it, loss=837]    train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  60%|██████    | 6/10 [00:09<00:06,  1.65s/it, loss=837]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  60%|██████    | 6/10 [00:11<00:06,  1.65s/it, loss=1.08e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  70%|███████   | 7/10 [00:11<00:04,  1.65s/it, loss=1.08e+3]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  70%|███████   | 7/10 [00:13<00:04,  1.65s/it, loss=585]    train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  80%|████████  | 8/10 [00:13<00:03,  1.65s/it, loss=585]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  80%|████████  | 8/10 [00:14<00:03,  1.65s/it, loss=306]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  90%|█████████ | 9/10 [00:14<00:01,  1.65s/it, loss=306]train:finetune (baseline_ssl_wav2vec2_finetune_ctc):  90%|█████████ | 9/10 [00:16<00:01,  1.65s/it, loss=237]train:finetune (baseline_ssl_wav2vec2_finetune_ctc): 100%|██████████| 10/10 [00:16<00:00,  1.65s/it, loss=237]train:finetune (baseline_ssl_wav2vec2_finetune_ctc): 100%|██████████| 10/10 [00:16<00:00,  1.65s/it, loss=237]
+train:ssl (method_ssl_wav2vec2_pretrain_l0.5):   0%|          | 0/10 [00:00<?, ?it/s]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):   0%|          | 0/10 [00:03<?, ?it/s, cons=0.0492, loss=4.77]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  10%|█         | 1/10 [00:03<00:32,  3.59s/it, cons=0.0492, loss=4.77]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  10%|█         | 1/10 [00:07<00:32,  3.59s/it, cons=0.0248, loss=4.53]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  20%|██        | 2/10 [00:07<00:28,  3.60s/it, cons=0.0248, loss=4.53]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  20%|██        | 2/10 [00:10<00:28,  3.60s/it, cons=0.0188, loss=4.42]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  30%|███       | 3/10 [00:10<00:25,  3.59s/it, cons=0.0188, loss=4.42]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  30%|███       | 3/10 [00:14<00:25,  3.59s/it, cons=0.0154, loss=4.34]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  40%|████      | 4/10 [00:14<00:21,  3.60s/it, cons=0.0154, loss=4.34]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  40%|████      | 4/10 [00:18<00:21,  3.60s/it, cons=0.0137, loss=4.31]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  50%|█████     | 5/10 [00:18<00:18,  3.60s/it, cons=0.0137, loss=4.31]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  50%|█████     | 5/10 [00:21<00:18,  3.60s/it, cons=0.0123, loss=4.28]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  60%|██████    | 6/10 [00:21<00:14,  3.59s/it, cons=0.0123, loss=4.28]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  60%|██████    | 6/10 [00:25<00:14,  3.59s/it, cons=0.011, loss=4.27] train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  70%|███████   | 7/10 [00:25<00:10,  3.59s/it, cons=0.011, loss=4.27]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  70%|███████   | 7/10 [00:28<00:10,  3.59s/it, cons=0.01, loss=4.27] train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  80%|████████  | 8/10 [00:28<00:07,  3.59s/it, cons=0.01, loss=4.27]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  80%|████████  | 8/10 [00:32<00:07,  3.59s/it, cons=0.00918, loss=4.26]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  90%|█████████ | 9/10 [00:32<00:03,  3.59s/it, cons=0.00918, loss=4.26]train:ssl (method_ssl_wav2vec2_pretrain_l0.5):  90%|█████████ | 9/10 [00:35<00:03,  3.59s/it, cons=0.00841, loss=4.25]train:ssl (method_ssl_wav2vec2_pretrain_l0.5): 100%|██████████| 10/10 [00:35<00:00,  3.59s/it, cons=0.00841, loss=4.25]train:ssl (method_ssl_wav2vec2_pretrain_l0.5): 100%|██████████| 10/10 [00:35<00:00,  3.59s/it, cons=0.00841, loss=4.25]
+train:finetune (method_ssl_wav2vec2_finetune_l0.5):   0%|          | 0/10 [00:00<?, ?it/s]train:finetune (method_ssl_wav2vec2_finetune_l0.5):   0%|          | 0/10 [00:01<?, ?it/s, loss=7.53e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  10%|█         | 1/10 [00:01<00:15,  1.67s/it, loss=7.53e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  10%|█         | 1/10 [00:03<00:15,  1.67s/it, loss=5.52e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  20%|██        | 2/10 [00:03<00:13,  1.65s/it, loss=5.52e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  20%|██        | 2/10 [00:04<00:13,  1.65s/it, loss=3.42e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  30%|███       | 3/10 [00:04<00:11,  1.67s/it, loss=3.42e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  30%|███       | 3/10 [00:06<00:11,  1.67s/it, loss=3.8e+3] train:finetune (method_ssl_wav2vec2_finetune_l0.5):  40%|████      | 4/10 [00:06<00:10,  1.68s/it, loss=3.8e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  40%|████      | 4/10 [00:08<00:10,  1.68s/it, loss=7.87e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  50%|█████     | 5/10 [00:08<00:08,  1.69s/it, loss=7.87e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  50%|█████     | 5/10 [00:10<00:08,  1.69s/it, loss=4.31e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  60%|██████    | 6/10 [00:10<00:06,  1.70s/it, loss=4.31e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  60%|██████    | 6/10 [00:11<00:06,  1.70s/it, loss=4e+3]   train:finetune (method_ssl_wav2vec2_finetune_l0.5):  70%|███████   | 7/10 [00:11<00:05,  1.68s/it, loss=4e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  70%|███████   | 7/10 [00:13<00:05,  1.68s/it, loss=7.44e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  80%|████████  | 8/10 [00:13<00:03,  1.67s/it, loss=7.44e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  80%|████████  | 8/10 [00:15<00:03,  1.67s/it, loss=2.63e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  90%|█████████ | 9/10 [00:15<00:01,  1.66s/it, loss=2.63e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5):  90%|█████████ | 9/10 [00:16<00:01,  1.66s/it, loss=4.66e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5): 100%|██████████| 10/10 [00:16<00:00,  1.66s/it, loss=4.66e+3]train:finetune (method_ssl_wav2vec2_finetune_l0.5): 100%|██████████| 10/10 [00:16<00:00,  1.67s/it, loss=4.66e+3]
+train:ssl (ablation_lambda_pretrain_l0.0):   0%|          | 0/10 [00:00<?, ?it/s]train:ssl (ablation_lambda_pretrain_l0.0):   0%|          | 0/10 [00:03<?, ?it/s, cons=0.0562, loss=4.66]train:ssl (ablation_lambda_pretrain_l0.0):  10%|█         | 1/10 [00:03<00:32,  3.58s/it, cons=0.0562, loss=4.66]train:ssl (ablation_lambda_pretrain_l0.0):  10%|█         | 1/10 [00:07<00:32,  3.58s/it, cons=0.0422, loss=4.61]train:ssl (ablation_lambda_pretrain_l0.0):  20%|██        | 2/10 [00:07<00:28,  3.57s/it, cons=0.0422, loss=4.61]train:ssl (ablation_lambda_pretrain_l0.0):  20%|██        | 2/10 [00:10<00:28,  3.57s/it, cons=0.0354, loss=4.45]train:ssl (ablation_lambda_pretrain_l0.0):  30%|███       | 3/10 [00:10<00:25,  3.57s/it, cons=0.0354, loss=4.45]train:ssl (ablation_lambda_pretrain_l0.0):  30%|███       | 3/10 [00:14<00:25,  3.57s/it, cons=0.0276, loss=4.37]train:ssl (ablation_lambda_pretrain_l0.0):  40%|████      | 4/10 [00:14<00:21,  3.57s/it, cons=0.0276, loss=4.37]train:ssl (ablation_lambda_pretrain_l0.0):  40%|████      | 4/10 [00:17<00:21,  3.57s/it, cons=0.0236, loss=4.32]train:ssl (ablation_lambda_pretrain_l0.0):  50%|█████     | 5/10 [00:17<00:17,  3.56s/it, cons=0.0236, loss=4.32]train:ssl (ablation_lambda_pretrain_l0.0):  50%|█████     | 5/10 [00:21<00:17,  3.56s/it, cons=0.0207, loss=4.28]train:ssl (ablation_lambda_pretrain_l0.0):  60%|██████    | 6/10 [00:21<00:14,  3.57s/it, cons=0.0207, loss=4.28]train:ssl (ablation_lambda_pretrain_l0.0):  60%|██████    | 6/10 [00:24<00:14,  3.57s/it, cons=0.0182, loss=4.27]train:ssl (ablation_lambda_pretrain_l0.0):  70%|███████   | 7/10 [00:24<00:10,  3.57s/it, cons=0.0182, loss=4.27]train:ssl (ablation_lambda_pretrain_l0.0):  70%|███████   | 7/10 [00:28<00:10,  3.57s/it, cons=0.0163, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.0):  80%|████████  | 8/10 [00:28<00:07,  3.56s/it, cons=0.0163, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.0):  80%|████████  | 8/10 [00:32<00:07,  3.56s/it, cons=0.015, loss=4.26] train:ssl (ablation_lambda_pretrain_l0.0):  90%|█████████ | 9/10 [00:32<00:03,  3.56s/it, cons=0.015, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.0):  90%|█████████ | 9/10 [00:35<00:03,  3.56s/it, cons=0.014, loss=4.24]train:ssl (ablation_lambda_pretrain_l0.0): 100%|██████████| 10/10 [00:35<00:00,  3.55s/it, cons=0.014, loss=4.24]train:ssl (ablation_lambda_pretrain_l0.0): 100%|██████████| 10/10 [00:35<00:00,  3.56s/it, cons=0.014, loss=4.24]
+train:finetune (ablation_lambda_finetune_l0.0):   0%|          | 0/10 [00:00<?, ?it/s]train:finetune (ablation_lambda_finetune_l0.0):   0%|          | 0/10 [00:01<?, ?it/s, loss=5.4e+3]train:finetune (ablation_lambda_finetune_l0.0):  10%|█         | 1/10 [00:01<00:14,  1.66s/it, loss=5.4e+3]train:finetune (ablation_lambda_finetune_l0.0):  10%|█         | 1/10 [00:03<00:14,  1.66s/it, loss=2.98e+3]train:finetune (ablation_lambda_finetune_l0.0):  20%|██        | 2/10 [00:03<00:13,  1.65s/it, loss=2.98e+3]train:finetune (ablation_lambda_finetune_l0.0):  20%|██        | 2/10 [00:04<00:13,  1.65s/it, loss=3.11e+3]train:finetune (ablation_lambda_finetune_l0.0):  30%|███       | 3/10 [00:04<00:11,  1.65s/it, loss=3.11e+3]train:finetune (ablation_lambda_finetune_l0.0):  30%|███       | 3/10 [00:06<00:11,  1.65s/it, loss=2.35e+3]train:finetune (ablation_lambda_finetune_l0.0):  40%|████      | 4/10 [00:06<00:09,  1.64s/it, loss=2.35e+3]train:finetune (ablation_lambda_finetune_l0.0):  40%|████      | 4/10 [00:08<00:09,  1.64s/it, loss=661]    train:finetune (ablation_lambda_finetune_l0.0):  50%|█████     | 5/10 [00:08<00:08,  1.66s/it, loss=661]train:finetune (ablation_lambda_finetune_l0.0):  50%|█████     | 5/10 [00:09<00:08,  1.66s/it, loss=620]train:finetune (ablation_lambda_finetune_l0.0):  60%|██████    | 6/10 [00:09<00:06,  1.66s/it, loss=620]train:finetune (ablation_lambda_finetune_l0.0):  60%|██████    | 6/10 [00:11<00:06,  1.66s/it, loss=519]train:finetune (ablation_lambda_finetune_l0.0):  70%|███████   | 7/10 [00:11<00:04,  1.66s/it, loss=519]train:finetune (ablation_lambda_finetune_l0.0):  70%|███████   | 7/10 [00:13<00:04,  1.66s/it, loss=376]train:finetune (ablation_lambda_finetune_l0.0):  80%|████████  | 8/10 [00:13<00:03,  1.66s/it, loss=376]train:finetune (ablation_lambda_finetune_l0.0):  80%|████████  | 8/10 [00:14<00:03,  1.66s/it, loss=351]train:finetune (ablation_lambda_finetune_l0.0):  90%|█████████ | 9/10 [00:14<00:01,  1.66s/it, loss=351]train:finetune (ablation_lambda_finetune_l0.0):  90%|█████████ | 9/10 [00:16<00:01,  1.66s/it, loss=171]train:finetune (ablation_lambda_finetune_l0.0): 100%|██████████| 10/10 [00:16<00:00,  1.66s/it, loss=171]train:finetune (ablation_lambda_finetune_l0.0): 100%|██████████| 10/10 [00:16<00:00,  1.66s/it, loss=171]
+train:ssl (ablation_lambda_pretrain_l0.25):   0%|          | 0/10 [00:00<?, ?it/s]train:ssl (ablation_lambda_pretrain_l0.25):   0%|          | 0/10 [00:03<?, ?it/s, cons=0.0568, loss=4.75]train:ssl (ablation_lambda_pretrain_l0.25):  10%|█         | 1/10 [00:03<00:32,  3.62s/it, cons=0.0568, loss=4.75]train:ssl (ablation_lambda_pretrain_l0.25):  10%|█         | 1/10 [00:07<00:32,  3.62s/it, cons=0.0404, loss=4.67]train:ssl (ablation_lambda_pretrain_l0.25):  20%|██        | 2/10 [00:07<00:29,  3.63s/it, cons=0.0404, loss=4.67]train:ssl (ablation_lambda_pretrain_l0.25):  20%|██        | 2/10 [00:10<00:29,  3.63s/it, cons=0.0247, loss=4.48]train:ssl (ablation_lambda_pretrain_l0.25):  30%|███       | 3/10 [00:10<00:25,  3.61s/it, cons=0.0247, loss=4.48]train:ssl (ablation_lambda_pretrain_l0.25):  30%|███       | 3/10 [00:14<00:25,  3.61s/it, cons=0.0186, loss=4.4] train:ssl (ablation_lambda_pretrain_l0.25):  40%|████      | 4/10 [00:14<00:21,  3.60s/it, cons=0.0186, loss=4.4]train:ssl (ablation_lambda_pretrain_l0.25):  40%|████      | 4/10 [00:18<00:21,  3.60s/it, cons=0.0164, loss=4.35]train:ssl (ablation_lambda_pretrain_l0.25):  50%|█████     | 5/10 [00:18<00:17,  3.60s/it, cons=0.0164, loss=4.35]train:ssl (ablation_lambda_pretrain_l0.25):  50%|█████     | 5/10 [00:21<00:17,  3.60s/it, cons=0.0148, loss=4.3] train:ssl (ablation_lambda_pretrain_l0.25):  60%|██████    | 6/10 [00:21<00:14,  3.63s/it, cons=0.0148, loss=4.3]train:ssl (ablation_lambda_pretrain_l0.25):  60%|██████    | 6/10 [00:25<00:14,  3.63s/it, cons=0.0133, loss=4.28]train:ssl (ablation_lambda_pretrain_l0.25):  70%|███████   | 7/10 [00:25<00:10,  3.61s/it, cons=0.0133, loss=4.28]train:ssl (ablation_lambda_pretrain_l0.25):  70%|███████   | 7/10 [00:28<00:10,  3.61s/it, cons=0.0119, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.25):  80%|████████  | 8/10 [00:28<00:07,  3.60s/it, cons=0.0119, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.25):  80%|████████  | 8/10 [00:32<00:07,  3.60s/it, cons=0.0108, loss=4.25]train:ssl (ablation_lambda_pretrain_l0.25):  90%|█████████ | 9/10 [00:32<00:03,  3.59s/it, cons=0.0108, loss=4.25]train:ssl (ablation_lambda_pretrain_l0.25):  90%|█████████ | 9/10 [00:36<00:03,  3.59s/it, cons=0.00959, loss=4.25]train:ssl (ablation_lambda_pretrain_l0.25): 100%|██████████| 10/10 [00:36<00:00,  3.59s/it, cons=0.00959, loss=4.25]train:ssl (ablation_lambda_pretrain_l0.25): 100%|██████████| 10/10 [00:36<00:00,  3.60s/it, cons=0.00959, loss=4.25]
+train:finetune (ablation_lambda_finetune_l0.25):   0%|          | 0/10 [00:00<?, ?it/s]train:finetune (ablation_lambda_finetune_l0.25):   0%|          | 0/10 [00:01<?, ?it/s, loss=4.18e+3]train:finetune (ablation_lambda_finetune_l0.25):  10%|█         | 1/10 [00:01<00:15,  1.68s/it, loss=4.18e+3]train:finetune (ablation_lambda_finetune_l0.25):  10%|█         | 1/10 [00:03<00:15,  1.68s/it, loss=5.96e+3]train:finetune (ablation_lambda_finetune_l0.25):  20%|██        | 2/10 [00:03<00:13,  1.67s/it, loss=5.96e+3]train:finetune (ablation_lambda_finetune_l0.25):  20%|██        | 2/10 [00:05<00:13,  1.67s/it, loss=3.12e+3]train:finetune (ablation_lambda_finetune_l0.25):  30%|███       | 3/10 [00:05<00:11,  1.66s/it, loss=3.12e+3]train:finetune (ablation_lambda_finetune_l0.25):  30%|███       | 3/10 [00:06<00:11,  1.66s/it, loss=4.55e+3]train:finetune (ablation_lambda_finetune_l0.25):  40%|████      | 4/10 [00:06<00:09,  1.66s/it, loss=4.55e+3]train:finetune (ablation_lambda_finetune_l0.25):  40%|████      | 4/10 [00:08<00:09,  1.66s/it, loss=3.32e+3]train:finetune (ablation_lambda_finetune_l0.25):  50%|█████     | 5/10 [00:08<00:08,  1.66s/it, loss=3.32e+3]train:finetune (ablation_lambda_finetune_l0.25):  50%|█████     | 5/10 [00:09<00:08,  1.66s/it, loss=1.73e+3]train:finetune (ablation_lambda_finetune_l0.25):  60%|██████    | 6/10 [00:09<00:06,  1.66s/it, loss=1.73e+3]train:finetune (ablation_lambda_finetune_l0.25):  60%|██████    | 6/10 [00:11<00:06,  1.66s/it, loss=907]    train:finetune (ablation_lambda_finetune_l0.25):  70%|███████   | 7/10 [00:11<00:04,  1.66s/it, loss=907]train:finetune (ablation_lambda_finetune_l0.25):  70%|███████   | 7/10 [00:13<00:04,  1.66s/it, loss=430]train:finetune (ablation_lambda_finetune_l0.25):  80%|████████  | 8/10 [00:13<00:03,  1.66s/it, loss=430]train:finetune (ablation_lambda_finetune_l0.25):  80%|████████  | 8/10 [00:14<00:03,  1.66s/it, loss=403]train:finetune (ablation_lambda_finetune_l0.25):  90%|█████████ | 9/10 [00:14<00:01,  1.66s/it, loss=403]train:finetune (ablation_lambda_finetune_l0.25):  90%|█████████ | 9/10 [00:16<00:01,  1.66s/it, loss=342]train:finetune (ablation_lambda_finetune_l0.25): 100%|██████████| 10/10 [00:16<00:00,  1.66s/it, loss=342]train:finetune (ablation_lambda_finetune_l0.25): 100%|██████████| 10/10 [00:16<00:00,  1.66s/it, loss=342]
+train:ssl (ablation_lambda_pretrain_l0.5):   0%|          | 0/10 [00:00<?, ?it/s]train:ssl (ablation_lambda_pretrain_l0.5):   0%|          | 0/10 [00:03<?, ?it/s, cons=0.0628, loss=4.72]train:ssl (ablation_lambda_pretrain_l0.5):  10%|█         | 1/10 [00:03<00:32,  3.58s/it, cons=0.0628, loss=4.72]train:ssl (ablation_lambda_pretrain_l0.5):  10%|█         | 1/10 [00:07<00:32,  3.58s/it, cons=0.0272, loss=4.57]train:ssl (ablation_lambda_pretrain_l0.5):  20%|██        | 2/10 [00:07<00:28,  3.59s/it, cons=0.0272, loss=4.57]train:ssl (ablation_lambda_pretrain_l0.5):  20%|██        | 2/10 [00:10<00:28,  3.59s/it, cons=0.0211, loss=4.44]train:ssl (ablation_lambda_pretrain_l0.5):  30%|███       | 3/10 [00:10<00:25,  3.61s/it, cons=0.0211, loss=4.44]train:ssl (ablation_lambda_pretrain_l0.5):  30%|███       | 3/10 [00:14<00:25,  3.61s/it, cons=0.0177, loss=4.37]train:ssl (ablation_lambda_pretrain_l0.5):  40%|████      | 4/10 [00:14<00:21,  3.61s/it, cons=0.0177, loss=4.37]train:ssl (ablation_lambda_pretrain_l0.5):  40%|████      | 4/10 [00:18<00:21,  3.61s/it, cons=0.0145, loss=4.33]train:ssl (ablation_lambda_pretrain_l0.5):  50%|█████     | 5/10 [00:18<00:18,  3.60s/it, cons=0.0145, loss=4.33]train:ssl (ablation_lambda_pretrain_l0.5):  50%|█████     | 5/10 [00:21<00:18,  3.60s/it, cons=0.0125, loss=4.33]train:ssl (ablation_lambda_pretrain_l0.5):  60%|██████    | 6/10 [00:21<00:14,  3.60s/it, cons=0.0125, loss=4.33]train:ssl (ablation_lambda_pretrain_l0.5):  60%|██████    | 6/10 [00:25<00:14,  3.60s/it, cons=0.0112, loss=4.3] train:ssl (ablation_lambda_pretrain_l0.5):  70%|███████   | 7/10 [00:25<00:10,  3.60s/it, cons=0.0112, loss=4.3]train:ssl (ablation_lambda_pretrain_l0.5):  70%|███████   | 7/10 [00:28<00:10,  3.60s/it, cons=0.0102, loss=4.28]train:ssl (ablation_lambda_pretrain_l0.5):  80%|████████  | 8/10 [00:28<00:07,  3.60s/it, cons=0.0102, loss=4.28]train:ssl (ablation_lambda_pretrain_l0.5):  80%|████████  | 8/10 [00:32<00:07,  3.60s/it, cons=0.00931, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.5):  90%|█████████ | 9/10 [00:32<00:03,  3.59s/it, cons=0.00931, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.5):  90%|█████████ | 9/10 [00:35<00:03,  3.59s/it, cons=0.0086, loss=4.26] train:ssl (ablation_lambda_pretrain_l0.5): 100%|██████████| 10/10 [00:35<00:00,  3.59s/it, cons=0.0086, loss=4.26]train:ssl (ablation_lambda_pretrain_l0.5): 100%|██████████| 10/10 [00:35<00:00,  3.60s/it, cons=0.0086, loss=4.26]
+train:finetune (ablation_lambda_finetune_l0.5):   0%|          | 0/10 [00:00<?, ?it/s]train:finetune (ablation_lambda_finetune_l0.5):   0%|          | 0/10 [00:01<?, ?it/s, loss=7.82e+3]train:finetune (ablation_lambda_finetune_l0.5):  10%|█         | 1/10 [00:01<00:14,  1.66s/it, loss=7.82e+3]train:finetune (ablation_lambda_finetune_l0.5):  10%|█         | 1/10 [00:03<00:14,  1.66s/it, loss=4.15e+3]train:finetune (ablation_lambda_finetune_l0.5):  20%|██        | 2/10 [00:03<00:13,  1.65s/it, loss=4.15e+3]train:finetune (ablation_lambda_finetune_l0.5):  20%|██        | 2/10 [00:04<00:13,  1.65s/it, loss=6.19e+3]train:finetune (ablation_lambda_finetune_l0.5):  30%|███       | 3/10 [00:04<00:11,  1.66s/it, loss=6.19e+3]train:finetune (ablation_lambda_finetune_l0.5):  30%|███       | 3/10 [00:06<00:11,  1.66s/it, loss=5.28e+3]train:finetune (ablation_lambda_finetune_l0.5):  40%|████      | 4/10 [00:06<00:09,  1.66s/it, loss=5.28e+3]train:finetune (ablation_lambda_finetune_l0.5):  40%|████      | 4/10 [00:08<00:09,  1.66s/it, loss=6.22e+3]train:finetune (ablation_lambda_finetune_l0.5):  50%|█████     | 5/10 [00:08<00:08,  1.66s/it, loss=6.22e+3]train:finetune (ablation_lambda_finetune_l0.5):  50%|█████     | 5/10 [00:09<00:08,  1.66s/it, loss=4.82e+3]train:finetune (ablation_lambda_finetune_l0.5):  60%|██████    | 6/10 [00:09<00:06,  1.66s/it, loss=4.82e+3]train:finetune (ablation_lambda_finetune_l0.5):  60%|██████    | 6/10 [00:11<00:06,  1.66s/it, loss=4.24e+3]train:finetune (ablation_lambda_finetune_l0.5):  70%|███████   | 7/10 [00:11<00:04,  1.66s/it, loss=4.24e+3]train:finetune (ablation_lambda_finetune_l0.5):  70%|███████   | 7/10 [00:13<00:04,  1.66s/it, loss=3.21e+3]train:finetune (ablation_lambda_finetune_l0.5):  80%|████████  | 8/10 [00:13<00:03,  1.66s/it, loss=3.21e+3]train:finetune (ablation_lambda_finetune_l0.5):  80%|████████  | 8/10 [00:14<00:03,  1.66s/it, loss=2.28e+3]train:finetune (ablation_lambda_finetune_l0.5):  90%|█████████ | 9/10 [00:14<00:01,  1.66s/it, loss=2.28e+3]train:finetune (ablation_lambda_finetune_l0.5):  90%|█████████ | 9/10 [00:16<00:01,  1.66s/it, loss=5.08e+3]train:finetune (ablation_lambda_finetune_l0.5): 100%|██████████| 10/10 [00:16<00:00,  1.67s/it, loss=5.08e+3]train:finetune (ablation_lambda_finetune_l0.5): 100%|██████████| 10/10 [00:16<00:00,  1.66s/it, loss=5.08e+3]
+train:ssl (ablation_lambda_pretrain_l1.0):   0%|          | 0/10 [00:00<?, ?it/s]train:ssl (ablation_lambda_pretrain_l1.0):   0%|          | 0/10 [00:03<?, ?it/s, cons=0.046, loss=4.72]train:ssl (ablation_lambda_pretrain_l1.0):  10%|█         | 1/10 [00:03<00:32,  3.63s/it, cons=0.046, loss=4.72]train:ssl (ablation_lambda_pretrain_l1.0):  10%|█         | 1/10 [00:07<00:32,  3.63s/it, cons=0.0292, loss=4.62]train:ssl (ablation_lambda_pretrain_l1.0):  20%|██        | 2/10 [00:07<00:28,  3.62s/it, cons=0.0292, loss=4.62]train:ssl (ablation_lambda_pretrain_l1.0):  20%|██        | 2/10 [00:10<00:28,  3.62s/it, cons=0.0206, loss=4.48]train:ssl (ablation_lambda_pretrain_l1.0):  30%|███       | 3/10 [00:10<00:25,  3.61s/it, cons=0.0206, loss=4.48]train:ssl (ablation_lambda_pretrain_l1.0):  30%|███       | 3/10 [00:14<00:25,  3.61s/it, cons=0.0166, loss=4.41]train:ssl (ablation_lambda_pretrain_l1.0):  40%|████      | 4/10 [00:14<00:21,  3.61s/it, cons=0.0166, loss=4.41]train:ssl (ablation_lambda_pretrain_l1.0):  40%|████      | 4/10 [00:18<00:21,  3.61s/it, cons=0.0144, loss=4.37]train:ssl (ablation_lambda_pretrain_l1.0):  50%|█████     | 5/10 [00:18<00:18,  3.60s/it, cons=0.0144, loss=4.37]train:ssl (ablation_lambda_pretrain_l1.0):  50%|█████     | 5/10 [00:21<00:18,  3.60s/it, cons=0.0127, loss=4.33]train:ssl (ablation_lambda_pretrain_l1.0):  60%|██████    | 6/10 [00:21<00:14,  3.59s/it, cons=0.0127, loss=4.33]train:ssl (ablation_lambda_pretrain_l1.0):  60%|██████    | 6/10 [00:25<00:14,  3.59s/it, cons=0.0114, loss=4.31]train:ssl (ablation_lambda_pretrain_l1.0):  70%|███████   | 7/10 [00:25<00:10,  3.62s/it, cons=0.0114, loss=4.31]train:ssl (ablation_lambda_pretrain_l1.0):  70%|███████   | 7/10 [00:28<00:10,  3.62s/it, cons=0.0103, loss=4.29]train:ssl (ablation_lambda_pretrain_l1.0):  80%|████████  | 8/10 [00:28<00:07,  3.62s/it, cons=0.0103, loss=4.29]train:ssl (ablation_lambda_pretrain_l1.0):  80%|████████  | 8/10 [00:32<00:07,  3.62s/it, cons=0.00928, loss=4.28]train:ssl (ablation_lambda_pretrain_l1.0):  90%|█████████ | 9/10 [00:32<00:03,  3.61s/it, cons=0.00928, loss=4.28]train:ssl (ablation_lambda_pretrain_l1.0):  90%|█████████ | 9/10 [00:36<00:03,  3.61s/it, cons=0.00837, loss=4.28]train:ssl (ablation_lambda_pretrain_l1.0): 100%|██████████| 10/10 [00:36<00:00,  3.60s/it, cons=0.00837, loss=4.28]train:ssl (ablation_lambda_pretrain_l1.0): 100%|██████████| 10/10 [00:36<00:00,  3.61s/it, cons=0.00837, loss=4.28]
+train:finetune (ablation_lambda_finetune_l1.0):   0%|          | 0/10 [00:00<?, ?it/s]train:finetune (ablation_lambda_finetune_l1.0):   0%|          | 0/10 [00:01<?, ?it/s, loss=6.11e+3]train:finetune (ablation_lambda_finetune_l1.0):  10%|█         | 1/10 [00:01<00:14,  1.66s/it, loss=6.11e+3]train:finetune (ablation_lambda_finetune_l1.0):  10%|█         | 1/10 [00:03<00:14,  1.66s/it, loss=2.96e+3]train:finetune (ablation_lambda_finetune_l1.0):  20%|██        | 2/10 [00:03<00:13,  1.66s/it, loss=2.96e+3]train:finetune (ablation_lambda_finetune_l1.0):  20%|██        | 2/10 [00:05<00:13,  1.66s/it, loss=2.43e+3]train:finetune (ablation_lambda_finetune_l1.0):  30%|███       | 3/10 [00:05<00:11,  1.67s/it, loss=2.43e+3]train:finetune (ablation_lambda_finetune_l1.0):  30%|███       | 3/10 [00:06<00:11,  1.67s/it, loss=1.53e+3]train:finetune (ablation_lambda_finetune_l1.0):  40%|████      | 4/10 [00:06<00:10,  1.67s/it, loss=1.53e+3]train:finetune (ablation_lambda_finetune_l1.0):  40%|████      | 4/10 [00:08<00:10,  1.67s/it, loss=882]    train:finetune (ablation_lambda_finetune_l1.0):  50%|█████     | 5/10 [00:08<00:08,  1.67s/it, loss=882]train:finetune (ablation_lambda_finetune_l1.0):  50%|█████     | 5/10 [00:10<00:08,  1.67s/it, loss=1.06e+3]train:finetune (ablation_lambda_finetune_l1.0):  60%|██████    | 6/10 [00:10<00:06,  1.66s/it, loss=1.06e+3]train:finetune (ablation_lambda_finetune_l1.0):  60%|██████    | 6/10 [00:11<00:06,  1.66s/it, loss=458]    train:finetune (ablation_lambda_finetune_l1.0):  70%|███████   | 7/10 [00:11<00:04,  1.66s/it, loss=458]train:finetune (ablation_lambda_finetune_l1.0):  70%|███████   | 7/10 [00:13<00:04,  1.66s/it, loss=344]train:finetune (ablation_lambda_finetune_l1.0):  80%|████████  | 8/10 [00:13<00:03,  1.66s/it, loss=344]train:finetune (ablation_lambda_finetune_l1.0):  80%|████████  | 8/10 [00:15<00:03,  1.66s/it, loss=184]train:finetune (ablation_lambda_finetune_l1.0):  90%|█████████ | 9/10 [00:15<00:01,  1.67s/it, loss=184]train:finetune (ablation_lambda_finetune_l1.0):  90%|█████████ | 9/10 [00:16<00:01,  1.67s/it, loss=204]train:finetune (ablation_lambda_finetune_l1.0): 100%|██████████| 10/10 [00:16<00:00,  1.67s/it, loss=204]train:finetune (ablation_lambda_finetune_l1.0): 100%|██████████| 10/10 [00:16<00:00,  1.67s/it, loss=204]
+.venv/bin/python tools/run_suite.py --config configs/smoke.yaml --stage eval --resume
+/home/alireza/research-autopilot/generated_projects/robust-wav2vec2-consistency/.venv/lib/python3.12/site-packages/torch/nn/modules/transformer.py:286: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  warnings.warn(f"enable_nested_tensor is True, but self.use_nested_tensor is False because {why_not_sparsity_fast_path}")
+eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.75it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.87it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.11it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  4.00it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.05it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.99it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.03it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.99it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.99it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.98it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.96it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.96it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.96it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.95it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.95it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.95it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.94it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.94it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.95it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.95it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.94it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.89it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.93it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.96it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.95it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.93it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  4.04it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.00it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  4.03it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.04it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  4.02it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.00it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.99it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.97it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.98it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]                                           eval:   0%|          | 0/2 [00:00<?, ?it/s]                                           eval:   0%|          | 0/2 [00:00<?, ?it/s]                                           eval:   0%|          | 0/2 [00:00<?, ?it/s]                                           eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  4.01it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  4.00it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.94it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.97it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.97it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.99it/s]                                                   eval:   0%|          | 0/2 [00:00<?, ?it/s]eval:  50%|█████     | 1/2 [00:00<00:00,  3.98it/s]eval: 100%|██████████| 2/2 [00:00<00:00,  3.99it/s]                                                   .venv/bin/python tools/make_report.py --runs runs --artifacts artifacts

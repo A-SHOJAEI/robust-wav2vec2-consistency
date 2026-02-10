@@ -1,0 +1,47 @@
+Created a standalone, runnable research repo in this directory implementing the plan’s baselines + ablations, with data download+verification, PyTorch training with reproducibility controls, evaluation, and machine/human artifacts.
+
+**Key entrypoints**
+- `Makefile` targets: `setup`, `data`, `train`, `eval`, `report`, `all`
+- Fast default: `configs/smoke.yaml` (synthetic mini dataset; `make all` uses this)
+- Full experiment config: `configs/full.yaml` (LibriSpeech manifests; longer runs)
+
+**Data download + verification**
+- `scripts/download_openslr_librispeech.py`: downloads OpenSLR LibriSpeech tarballs, verifies via OpenSLR `checksum.md5`, supports resume safely
+- `scripts/prepare_librispeech_manifests.py`: builds JSONL manifests
+- `scripts/make_data.py`: `--dataset smoke|librispeech` (used by `make data`)
+
+**Training (PyTorch) + reproducibility**
+- Repro controls: `src/robust_wav2vec2_consistency/utils/repro.py` (seed + deterministic toggles)
+- Supervised baseline: log-mel `Conformer-CTC` (`src/robust_wav2vec2_consistency/models/conformer_ctc.py`, trainer in `src/robust_wav2vec2_consistency/train/supervised_conformer.py`)
+- SSL baseline + method: Wav2Vec2-style SSL with optional multi-view consistency (`src/robust_wav2vec2_consistency/models/wav2vec2_ssl.py`, trainer in `src/robust_wav2vec2_consistency/train/ssl_pretrain.py`)
+  - Baseline is exactly “no consistency” via `consistency_lambda=0.0`
+  - Ablations supported exactly as in the plan:
+    - Lambda sweep `{0.0, 0.25, 0.5, 1.0}` (enabled in smoke + full)
+    - View construction (enabled in `configs/full.yaml`)
+    - Mask schedule fixed vs linear warmup (enabled in `configs/full.yaml`)
+
+**Evaluation + required artifacts**
+- Eval (clean + SNR robustness) + WER: `src/robust_wav2vec2_consistency/eval/*`
+- Orchestration: `tools/run_suite.py` (called by `make train` / `make eval`)
+- Artifact generator: `tools/make_report.py`
+- Outputs:
+  - `artifacts/results.json`
+  - `artifacts/report.md`
+
+**PEP 668-safe setup (venv bootstrap without ensurepip)**
+- `scripts/bootstrap_venv.sh`: `python3 -m venv --without-pip .venv` + downloads `get-pip.py` + installs via `.venv/bin/pip`
+- `make setup` always uses `.venv/bin/pip` and also installs the repo editable (`pip install -e .`)
+
+**How to run**
+```bash
+make setup
+make all
+```
+
+Full LibriSpeech (downloads are large/long-running):
+```bash
+make data DATASET=librispeech
+make train CONFIG=configs/full.yaml
+make eval  CONFIG=configs/full.yaml
+make report
+```

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69.5.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robust-wav2vec2-consistency"
+version = "0.1.0"
+description = "Consistency-regularized Wav2Vec2-style SSL for noise-robust ASR"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

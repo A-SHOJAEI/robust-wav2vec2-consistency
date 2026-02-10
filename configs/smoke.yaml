@@ -1,0 +1,108 @@
+project:
+  sample_rate: 16000
+  manifests_dir: data/smoke/manifests
+  tokenizer_dir: data/smoke/tokenizer
+  runs_dir: runs
+  # run_group: smoke-<timestamp> is auto if omitted
+  train_split: train
+
+repro:
+  seed: 0
+  deterministic: true
+  cudnn_benchmark: false
+
+tokenizer:
+  vocab_size: 64
+
+suite:
+  supervised:
+    enabled: true
+    max_seconds: 2.0
+    model:
+      n_mels: 80
+      sample_rate: 16000
+      d_model: 144
+      num_layers: 2
+      num_heads: 4
+      ffn_dim: 288
+      conv_kernel: 15
+      dropout: 0.1
+    train:
+      device: cpu
+      lr: 1.0e-3
+      weight_decay: 0.01
+      batch_size: 4
+      num_workers: 0
+      max_steps: 10
+      grad_clip_norm: 1.0
+      log_every: 1
+
+  ssl:
+    max_seconds: 2.0
+    model:
+      sample_rate: 16000
+      conv_channels: 64
+      conv_kernel: 10
+      conv_stride: 5
+      d_model: 96
+      num_layers: 2
+      num_heads: 4
+      ff_dim: 192
+      dropout: 0.1
+      codebook_size: 128
+      gumbel_temp: 2.0
+      mask_prob: 0.5
+      mask_length: 6
+      contrastive_temp: 0.1
+      diversity_weight: 0.1
+    consistency:
+      # Defaults; specific runs override lambda/view_mode.
+      consistency_lambda: 0.0
+      view_mode: masking_plus_corruption
+      mask_schedule: fixed
+      mask_prob_start: 0.1
+      mask_prob_end: 0.5
+      mask_warmup_steps: 20
+      view_corruptions: true
+    pretrain_train:
+      device: cpu
+      lr: 2.0e-3
+      weight_decay: 0.01
+      batch_size: 4
+      num_workers: 0
+      max_steps: 10
+      grad_clip_norm: 1.0
+      log_every: 1
+    finetune_train:
+      device: cpu
+      lr: 1.0e-3
+      weight_decay: 0.01
+      batch_size: 4
+      num_workers: 0
+      max_steps: 10
+      grad_clip_norm: 1.0
+      log_every: 1
+
+  method:
+    consistency_lambda: 0.5
+    view_mode: masking_plus_corruption
+    mask_schedule: fixed
+
+  # Implemented exactly as plan: lambda in {0.0, 0.25, 0.5, 1.0}
+  ablation:
+    enabled: true
+    consistency_lambdas: [0.0, 0.25, 0.5, 1.0]
+    view_mode: masking_plus_corruption
+    view_corruptions: true
+    mask_schedule: fixed
+    view_construction_enabled: false
+    mask_schedule_enabled: false
+
+  eval:
+    splits: [test]
+    snr_levels: [20, 10, 0]
+    config:
+      device: cpu
+      batch_size: 4
+      num_workers: 0
+      max_seconds: 2.0

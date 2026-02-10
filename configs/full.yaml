@@ -1,0 +1,116 @@
+project:
+  sample_rate: 16000
+  manifests_dir: data/manifests
+  tokenizer_dir: data/tokenizer
+  runs_dir: runs
+  train_split: train-clean-100
+
+repro:
+  seed: 0
+  deterministic: true
+  cudnn_benchmark: false
+
+tokenizer:
+  vocab_size: 512
+
+suite:
+  supervised:
+    enabled: true
+    max_seconds: 10.0
+    model:
+      n_mels: 80
+      sample_rate: 16000
+      d_model: 256
+      num_layers: 6
+      num_heads: 4
+      ffn_dim: 512
+      conv_kernel: 31
+      dropout: 0.1
+    train:
+      device: cuda
+      lr: 1.0e-3
+      weight_decay: 0.01
+      batch_size: 8
+      num_workers: 4
+      max_steps: 20000
+      grad_clip_norm: 1.0
+      log_every: 50
+
+  ssl:
+    max_seconds: 10.0
+    model:
+      sample_rate: 16000
+      conv_channels: 128
+      conv_kernel: 10
+      conv_stride: 5
+      d_model: 256
+      num_layers: 6
+      num_heads: 4
+      ff_dim: 1024
+      dropout: 0.1
+      codebook_size: 320
+      gumbel_temp: 2.0
+      mask_prob: 0.5
+      mask_length: 10
+      contrastive_temp: 0.1
+      diversity_weight: 0.1
+    consistency:
+      consistency_lambda: 0.0
+      view_mode: masking_plus_corruption
+      mask_schedule: fixed
+      mask_prob_start: 0.1
+      mask_prob_end: 0.5
+      mask_warmup_steps: 1000
+      view_corruptions: true
+    pretrain_train:
+      device: cuda
+      lr: 2.0e-4
+      weight_decay: 0.01
+      batch_size: 8
+      num_workers: 4
+      max_steps: 200000
+      grad_clip_norm: 1.0
+      log_every: 100
+    finetune_train:
+      device: cuda
+      lr: 1.0e-4
+      weight_decay: 0.01
+      batch_size: 8
+      num_workers: 4
+      max_steps: 60000
+      grad_clip_norm: 1.0
+      log_every: 100
+
+  method:
+    consistency_lambda: 0.5
+    view_mode: masking_plus_corruption
+    mask_schedule: fixed
+
+  # Ablations exactly as plan
+  ablation:
+    enabled: true
+    consistency_lambdas: [0.0, 0.25, 0.5, 1.0]
+    # For view construction ablation, set this to: masking_only | masking_plus_corruption | corruption_only
+    view_mode: masking_plus_corruption
+    view_corruptions: true
+    # For mask schedule ablation: fixed | linear_warmup
+    mask_schedule: fixed
+    view_construction_enabled: true
+    view_modes: [masking_only, masking_plus_corruption, corruption_only]
+    view_construction_lambda: 0.5
+    view_construction_mask_schedule: fixed
+
+    mask_schedule_enabled: true
+    mask_schedules: [fixed, linear_warmup]
+    mask_schedule_lambda: 0.5
+    mask_schedule_view_mode: masking_plus_corruption
+    mask_schedule_view_corruptions: true
+
+  eval:
+    splits: [dev-clean, dev-other, test-clean, test-other]
+    snr_levels: [20, 10, 0]
+    config:
+      device: cuda
+      batch_size: 8
+      num_workers: 4
+      max_seconds: 15.0
