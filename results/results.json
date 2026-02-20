@@ -1,0 +1,195 @@
+{
+  "n_runs": 7,
+  "runs": [
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 1.0
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "asr_wav2vec2_ctc_finetune",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "10": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "20": {
+            "n": 8,
+            "wer": 1.0
+          }
+        }
+      },
+      "run": "ablation_lambda_finetune_l0.0"
+    },
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 1.0
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "asr_wav2vec2_ctc_finetune",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "10": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "20": {
+            "n": 8,
+            "wer": 1.0
+          }
+        }
+      },
+      "run": "ablation_lambda_finetune_l0.25"
+    },
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 1.0
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "asr_wav2vec2_ctc_finetune",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "10": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "20": {
+            "n": 8,
+            "wer": 1.0
+          }
+        }
+      },
+      "run": "ablation_lambda_finetune_l0.5"
+    },
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 0.8947368421052632
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "asr_wav2vec2_ctc_finetune",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 0.8947368421052632
+          },
+          "10": {
+            "n": 8,
+            "wer": 0.8947368421052632
+          },
+          "20": {
+            "n": 8,
+            "wer": 0.8947368421052632
+          }
+        }
+      },
+      "run": "ablation_lambda_finetune_l1.0"
+    },
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 1.0
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "asr_wav2vec2_ctc_finetune",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "10": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "20": {
+            "n": 8,
+            "wer": 1.0
+          }
+        }
+      },
+      "run": "baseline_ssl_wav2vec2_finetune_ctc"
+    },
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 3.210526315789474
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "supervised_conformer_ctc",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 2.0526315789473686
+          },
+          "10": {
+            "n": 8,
+            "wer": 3.9473684210526314
+          },
+          "20": {
+            "n": 8,
+            "wer": 4.368421052631579
+          }
+        }
+      },
+      "run": "baseline_supervised_conformer_ctc"
+    },
+    {
+      "clean": {
+        "test": {
+          "n": 8,
+          "wer": 1.0
+        }
+      },
+      "group": "smoke-20260220-005132",
+      "kind": "asr_wav2vec2_ctc_finetune",
+      "robustness": {
+        "test": {
+          "0": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "10": {
+            "n": 8,
+            "wer": 1.0
+          },
+          "20": {
+            "n": 8,
+            "wer": 1.0
+          }
+        }
+      },
+      "run": "method_ssl_wav2vec2_finetune_l0.5"
+    }
+  ],
+  "schema_version": 1
+}

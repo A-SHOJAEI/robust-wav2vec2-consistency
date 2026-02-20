@@ -82,28 +82,19 @@ Notes:
 
 ## Results (From `artifacts/report.md` / `artifacts/results.json`)
 
-The current artifacts were generated on **2026-02-10** from the smoke suite and include two run groups:
-- `smoke-20260210-104844`
-- `smoke-20260210-105453` (also recorded in `runs/LATEST_GROUP`)
+The current artifacts were generated on **2026-02-20** from the smoke suite with run group `smoke-20260220-005132`.
 
 Exact table (copied from `artifacts/report.md`; source of truth is `artifacts/results.json`):
 
 | group                 | run                                | kind                      | split   |   WER clean |   WER@20dB |   WER@10dB |   WER@0dB |
 |-----------------------|------------------------------------|---------------------------|---------|-------------|------------|------------|-----------|
-| smoke-20260210-104844 | ablation_lambda_finetune_l0.0      | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-104844 | ablation_lambda_finetune_l0.25     | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-104844 | ablation_lambda_finetune_l0.5      | asr_wav2vec2_ctc_finetune | test    |    151.4737 |   151.2632 |   137.2105 |   46.0526 |
-| smoke-20260210-104844 | ablation_lambda_finetune_l1.0      | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-104844 | baseline_ssl_wav2vec2_finetune_ctc | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-104844 | baseline_supervised_conformer_ctc  | supervised_conformer_ctc  | test    |      1.0000 |     6.0000 |     3.7368 |    1.5263 |
-| smoke-20260210-104844 | method_ssl_wav2vec2_finetune_l0.5  | asr_wav2vec2_ctc_finetune | test    |      0.8947 |     0.8947 |     0.8947 |    0.8947 |
-| smoke-20260210-105453 | ablation_lambda_finetune_l0.0      | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-105453 | ablation_lambda_finetune_l0.25     | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-105453 | ablation_lambda_finetune_l0.5      | asr_wav2vec2_ctc_finetune | test    |    151.4737 |   150.4211 |   140.7895 |   45.8421 |
-| smoke-20260210-105453 | ablation_lambda_finetune_l1.0      | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-105453 | baseline_ssl_wav2vec2_finetune_ctc | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
-| smoke-20260210-105453 | baseline_supervised_conformer_ctc  | supervised_conformer_ctc  | test    |      1.0000 |     6.0000 |     3.5789 |    1.3684 |
-| smoke-20260210-105453 | method_ssl_wav2vec2_finetune_l0.5  | asr_wav2vec2_ctc_finetune | test    |      0.8947 |     0.8947 |     0.8947 |    0.8947 |
+| smoke-20260220-005132 | ablation_lambda_finetune_l0.0      | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
+| smoke-20260220-005132 | ablation_lambda_finetune_l0.25     | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
+| smoke-20260220-005132 | ablation_lambda_finetune_l0.5      | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
+| smoke-20260220-005132 | ablation_lambda_finetune_l1.0      | asr_wav2vec2_ctc_finetune | test    |      0.8947 |     0.8947 |     0.8947 |    0.8947 |
+| smoke-20260220-005132 | baseline_ssl_wav2vec2_finetune_ctc | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
+| smoke-20260220-005132 | baseline_supervised_conformer_ctc  | supervised_conformer_ctc  | test    |      3.2105 |     4.3684 |     3.9474 |    2.0526 |
+| smoke-20260220-005132 | method_ssl_wav2vec2_finetune_l0.5  | asr_wav2vec2_ctc_finetune | test    |      1.0000 |     1.0000 |     1.0000 |    1.0000 |
 
 Interpretation (only what the data supports): these are **pipeline smoke-check results** on a synthetic dataset (8 test utterances; see `n` fields in `artifacts/results.json`). They are not meaningful ASR benchmarks, but they validate that the suite can train, evaluate under SNR corruption, and aggregate results into stable artifacts.
 
